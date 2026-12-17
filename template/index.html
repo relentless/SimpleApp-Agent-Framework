@@ -10,10 +10,9 @@
 </head><body>
 
 <!-- The shared code needs: #install #openBackup #auto #note. #version shows the version -->
-<header><div class="wrap"><h1>Simple App<small id="version"></small></h1><span><button id="install" hidden>Install</button><button id="openBackup">Back up</button></span></div></header>
+<header><div class="wrap"><div><h1>Simple App</h1><p id="status"><small id="version"></small><small id="auto" hidden></small></p></div><span><button id="install" hidden>Install</button><button id="openBackup">Back up</button></span></div></header>
 <div class="wrap">
  <p id="sum">Loading…</p>
- <p id="auto" hidden></p>
  <div id="note" hidden role="status"><span></span><button hidden></button></div>
  <!-- Everything from here to the scripts is the example app. Replace it. -->
  <div class="tools" id="tools" hidden><input id="find" type="search" placeholder="Find an item" aria-label="Find an item" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>

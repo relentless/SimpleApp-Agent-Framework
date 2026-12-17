@@ -116,6 +116,7 @@ with sync_playwright() as p:
     g.evaluate("window.pickError = ''"); g.click('#aPick'); until(g, "Backup.auto?.at > 0")
     check('choosing a folder saves at once', sum(len(g.evaluate(SAVED)[k]) for k in SAMPLE) == total)
     g.wait_for_timeout(100); check('status is shown', g.inner_text('#iState') == 'On and up to date' and g.inner_text('#iFile') == SLUG + '.json', g.inner_text('#aInfo')); shut(g)
+    check('the first screen says when', g.inner_text('#auto').startswith('Backed up today at '), g.inner_text('#auto'))
     touch = 'k => Data.update(k, Data[k][0].id, {})'
     drop = 'k => Data.remove(k, Data[k].at(-1).id)'
     g.evaluate(drop, kind); g.wait_for_timeout(900); check('a change is saved by itself', len(g.evaluate(SAVED)[kind]) == len(SAMPLE[kind]) - 1)
