@@ -21,6 +21,7 @@ GitHub Pages ──files──▶ service worker (sw.js) ──▶ cached files,
 | `shared/ui.js` | Escaping, dates, preferences, banner, toast with undo, `act()` for save buttons | No |
 | `shared/store.js` | IndexedDB: committed writes, and updates to other open windows | No |
 | `shared/data.js` | Records in memory, backup format, merging | No |
+| `shared/about.js` | About page: the parts that are the same for every app | No |
 | `shared/backup.js` | Back up sheet, automatic backup, restore, reminders, install, start-up | No |
 | `sw.js` | Offline use and updates | No |
 

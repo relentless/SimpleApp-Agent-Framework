@@ -18,8 +18,9 @@ Then, in the new app:
 
 1. Set `collections` in `config.js`, and describe the data in `App.clean` in `app.js`.
 2. Rewrite `app.js`, `index.html` and the end of `style.css`. Redraw `icons/icon.svg` and run `tools/make_icons.py`.
-3. Replace `tests/sample.json` with made-up records in the new shape.
-4. Run `python3 tests/test_app.py ../Repo-Name`, then use the app's own screens at phone width, in light and dark, and look at screenshots.
+3. Write the About text in `index.html` (`<template id="about">`), and check `made` in `config.js`. Update the text whenever the app changes how it works.
+4. Replace `tests/sample.json` with made-up records in the new shape.
+5. Run `python3 tests/test_app.py ../Repo-Name`, then use the app's own screens at phone width, in light and dark, and look at screenshots.
 
 Leave `shared/` and `sw.js` alone in the app. If they need fixing, fix them here first, run the tests on `template/`, then copy them across.
 

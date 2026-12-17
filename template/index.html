@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="style.css">
 </head><body>
 
-<!-- The shared code needs: #install #openBackup #auto #note. #version shows the version -->
-<header><div class="wrap"><div><h1>Simple App</h1><p id="status"><small id="version"></small><small id="auto" hidden></small></p></div><span><button id="install" hidden>Install</button><button id="openBackup">Back up</button></span></div></header>
+<!-- The shared code needs: #install #auto #note #openBackup #openAbout, and <template id="about">. #version shows the version -->
+<header><div class="wrap"><div><h1>Simple App</h1><p id="status"><small id="version"></small><small id="auto" hidden></small></p></div><span><button id="install" hidden>Install</button></span></div></header>
 <div class="wrap">
  <p id="sum">Loading…</p>
  <div id="note" hidden role="status"><span></span><button hidden></button></div>
@@ -21,6 +21,7 @@
  <div id="list"></div>
  <section id="empty" hidden><h2>Add your first item</h2><p>Give it a name, then log a value against it whenever you like.</p></section>
 </main>
+<footer class="wrap foot"><button id="openBackup">Back up</button><button id="openAbout">About</button></footer>
 <nav class="bar"><div><button class="main" id="openAdd">Add item</button></div></nav>
 
 <dialog id="addDlg" aria-labelledby="addH"><div class="top"><h2 id="addH">Add item</h2><button data-close>Close</button></div><div class="in">
@@ -48,7 +49,11 @@
   <button class="go" id="editGo">Save details</button><button class="del" type="button" id="del">Delete item</button>
  </form></div></dialog>
 
+<template id="about"><p>An example app. Say here what it's for, in a sentence or two.</p>
+ <h3>How to use it</h3>
+ <ul><li>Tap <strong>Add item</strong> to add something.</li><li>Tap an item to log a value against it or see its history.</li></ul></template>
+
 <!-- Order matters. backup.js is last because it starts the app. -->
 <script src="config.js"></script><script src="shared/ui.js"></script><script src="shared/store.js"></script><script src="shared/data.js"></script>
-<script src="app.js"></script><script src="shared/backup.js"></script>
+<script src="app.js"></script><script src="shared/about.js"></script><script src="shared/backup.js"></script>
 </body></html>

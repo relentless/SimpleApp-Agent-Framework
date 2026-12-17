@@ -5,9 +5,10 @@
         --about "Track when each plant was watered." --colour "#1d5c3a"
 
 The folder may be a freshly cloned repo: .git is left alone and an existing README is replaced.
+The About page gets this month, and the owner and address of the folder's GitHub repo if it has one.
 It stops if the folder already holds an app. --slug defaults to the name, e.g. plant-diary.
 """
-import argparse, json, pathlib, re, shutil, sys
+import argparse, datetime, json, pathlib, re, shutil, subprocess, sys
 
 TEMPLATE = pathlib.Path(__file__).resolve().parent.parent / 'template'
 
@@ -47,7 +48,10 @@ def main():
         f.write_text(s, encoding='utf-8')
 
     about, dark = 'A small app that keeps its data on your device.', darker(o.colour, .4)
-    edit('config.js', ("name: 'Simple App'", f"name: '{o.name}'"), ("slug: 'simple-app'", f"slug: '{slug}'"))
+    remote = subprocess.run(['git', '-C', str(out), 'remote', 'get-url', 'origin'], capture_output=True, text=True).stdout if (out / '.git').exists() else ''
+    repo = re.search(r'github\.com[:/]([\w.-]+)/([\w.-]+?)(?:\.git)?/?\s*$', remote)
+    made = f"when: '{datetime.date.today():%B %Y}', by: '{repo[1] + ', with Claude' if repo else ''}', code: '{f'https://github.com/{repo[1]}/{repo[2]}' if repo else ''}'"
+    edit('config.js', ("when: '', by: '', code: ''", made), ("name: 'Simple App'", f"name: '{o.name}'"), ("slug: 'simple-app'", f"slug: '{slug}'"))
     edit('index.html', ('Simple App', o.name), (about, o.about), ('#0b3f97', o.colour), ('#07183a', dark))
     edit('README.md', ('# Simple App\n', f'# {o.name}\n'), (about, o.about))
     edit('style.css', ('light-dark(#0b3f97, #07183a)', f'light-dark({o.colour}, {dark})'),

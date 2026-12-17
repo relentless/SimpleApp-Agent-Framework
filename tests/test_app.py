@@ -117,6 +117,9 @@ with sync_playwright() as p:
     check('choosing a folder saves at once', sum(len(g.evaluate(SAVED)[k]) for k in SAMPLE) == total)
     g.wait_for_timeout(100); check('status is shown', g.inner_text('#iState') == 'On and up to date' and g.inner_text('#iFile') == SLUG + '.json', g.inner_text('#aInfo')); shut(g)
     check('the first screen says when', g.inner_text('#auto').startswith('Backed up today at '), g.inner_text('#auto'))
+    g.click('#openAbout'); about = g.inner_text('#aboutDlg')
+    check('About says what it is, the version and where backups go', cfg['version'] in about and f'{SLUG}.json in your "My backup" folder' in about and len(g.inner_text('#aboutApp')) > 40, about)
+    check('About fits the screen', g.evaluate("document.getElementById('aboutDlg').scrollWidth <= document.getElementById('aboutDlg').clientWidth")); shut(g)
     touch = 'k => Data.update(k, Data[k][0].id, {})'
     drop = 'k => Data.remove(k, Data[k].at(-1).id)'
     g.evaluate(drop, kind); g.wait_for_timeout(900); check('a change is saved by itself', len(g.evaluate(SAVED)[kind]) == len(SAMPLE[kind]) - 1)
