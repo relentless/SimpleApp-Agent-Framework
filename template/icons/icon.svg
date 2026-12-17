@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Keep the drawing inside the middle 60% so Android can crop it. tools/make_icons.py adds the background colour. -->
+  <g fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 168l26 26 46-50M128 264l26 26 46-50M128 360l26 26 46-50"/>
+    <path d="M262 172h122M262 268h122M262 364h122"/>
+  </g>
+</svg>

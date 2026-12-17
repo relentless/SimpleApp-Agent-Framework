@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Simple App</title>
+<meta name="description" content="A small app that keeps its data on your device.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0b3f97" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#07183a" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head><body>
+
+<!-- The shared code needs: #install #openBackup #auto #note -->
+<header><div class="wrap"><h1>Simple App</h1><span><button id="install" hidden>Install</button><button id="openBackup">Back up</button></span></div></header>
+<div class="wrap">
+ <p id="sum">Loading…</p>
+ <p id="auto" hidden></p>
+ <div id="note" hidden role="status"><span></span><button hidden></button></div>
+ <!-- Everything from here to the scripts is the example app. Replace it. -->
+ <div class="tools" id="tools" hidden><input id="find" type="search" placeholder="Find an item" aria-label="Find an item" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
+</div>
+<main class="wrap">
+ <div id="list"></div>
+ <section id="empty" hidden><h2>Add your first item</h2><p>Give it a name, then log a value against it whenever you like.</p></section>
+</main>
+<nav class="bar"><div><button class="main" id="openAdd">Add item</button></div></nav>
+
+<dialog id="addDlg" aria-labelledby="addH"><div class="top"><h2 id="addH">Add item</h2><button data-close>Close</button></div><div class="in">
+ <form id="addF" novalidate>
+  <label class="wide">Name<input id="addName" maxlength="60" autocomplete="off" enterkeyhint="done"></label>
+  <p class="wide strong" id="addOk" role="status" hidden></p>
+  <p class="wide err" id="addErr" role="alert"></p>
+  <button class="go wide" id="addGo">Add item</button>
+ </form></div></dialog>
+
+<dialog id="itemDlg" aria-labelledby="itemH"><div class="top"><h2 id="itemH"></h2><button data-close>Close</button></div><div class="in">
+ <h3 class="first">Log a value</h3>
+ <form id="logF" novalidate>
+  <label>Value<input id="logValue" type="number" inputmode="decimal" step="any"></label>
+  <label>Date<input id="logDate" type="date"></label>
+  <p class="wide err" id="logErr" role="alert"></p>
+  <button class="go wide" id="logGo">Save</button>
+ </form>
+ <h3>History</h3><div id="history"></div>
+ <h3>Details</h3>
+ <form id="editF" novalidate>
+  <label class="wide">Name<input id="editName" maxlength="60" autocomplete="off"></label>
+  <label class="wide">Notes<textarea id="editNotes" rows="2" maxlength="500"></textarea></label>
+  <p class="wide err" id="editErr" role="alert"></p>
+  <button class="go" id="editGo">Save details</button><button class="del" type="button" id="del">Delete item</button>
+ </form></div></dialog>
+
+<!-- Order matters. backup.js is last because it starts the app. -->
+<script src="config.js"></script><script src="shared/ui.js"></script><script src="shared/store.js"></script><script src="shared/data.js"></script>
+<script src="app.js"></script><script src="shared/backup.js"></script>
+</body></html>

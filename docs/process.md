@@ -1,0 +1,48 @@
+# From idea to installed app
+
+## 1. Understand it
+
+Find out, from the request or by asking once:
+
+- What is one record? What gets logged against it over time? What identifies it in real life (a label, a name)?
+- What will the owner look at most: one thing to find, a comparison, a trend, what's due?
+- What equipment or existing data feeds it, and what does that give? Look it up, and shape the fields around it.
+- A name for the app and the repo.
+
+Don't ask about storage, hosting, backup or style. Those are settled here.
+
+## 2. Build it
+
+Follow the steps in `AGENTS.md`. Get adding, viewing and editing records right first. Ideas that depend on having data, such as charts, grouping and colour scales, are better judged once there's some in it.
+
+## 3. Publish it
+
+| Step | Who |
+|---|---|
+| Create the public repo with a README, and give the agent access | Owner |
+| Push the app to `main` | Agent |
+| **Settings > Pages > Deploy from a branch > `main`, `/ (root)` > Save** | Owner |
+| Wait a minute or two, then open `https://<user>.github.io/<Repo-Name>/` **in Chrome**, with the capitals as in the repo name | Owner |
+| Tap **Install**, or **⋮ > Add to Home screen > Install** | Owner |
+
+Most agents can push to a repo but can't create one or change its Pages settings. Check rather than assume.
+
+## 4. Set up backup
+
+1. **Back up > Choose a folder.** Make a new folder inside Documents, named after the app, tap **Use this folder**, then **Allow**. A first copy is saved straight away, and the panel shows the file, folder and time.
+2. Install a folder sync app, such as Autosync for Google Drive, and pair that folder with one in Drive. Set it to **Upload only**, so nothing in Drive can alter the phone's copy. Google Drive's own Android app doesn't sync folders.
+3. Log something, then check the file in Drive shows the new time.
+
+Several apps can share one synced folder, as each file is named after its app.
+
+## 5. Change it
+
+1. Run the tests, and load a backup from the version in use if storage changed.
+2. Push to `main`. GitHub takes a minute or two, sometimes up to ten.
+3. The owner closes the app fully and opens it again with a connection.
+
+If an update seems stuck, close every copy, including Chrome tabs, and reopen. Restarting the phone does the same.
+
+## Trying an idea before there's a repo
+
+A hosted preview, such as a Claude artifact, is a quick way to settle the screens. Keep its backup format the same as `Data.dump()`, so real data entered there can be restored into the finished app. Once it moves, use only the new one: they don't sync.

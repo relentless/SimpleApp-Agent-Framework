@@ -1,0 +1,7 @@
+{
+  "items": [
+    { "id": "sample-1", "name": "First <b>item</b> & \"friends\"", "notes": "Made-up test data",
+      "entries": [{ "id": "e1", "d": "2026-01-05", "t": 1, "value": 12.5 }, { "id": "e2", "d": "2026-02-05", "t": 2, "value": 11 }] },
+    { "id": "sample-2", "name": "Second item", "notes": "", "entries": [] }
+  ]
+}
