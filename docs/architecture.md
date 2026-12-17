@@ -66,6 +66,7 @@ Put things logged over time inside their record, as a list of objects that each 
 
 - The file is `{ app, version, exported, <collection>: [records] }`, readable JSON named after the slug.
 - It's rewritten shortly after every change, then read back and compared.
+- The app's own data loads first. Nothing about the backup folder is waited for at start-up.
 - It's one-way: the app never reads the folder by itself. This is **backup, not sync**.
 - An app with no data never writes, so a fresh install can't wipe a good backup.
 - If a chosen folder holds data the app lacks, it offers to restore first.

@@ -36,6 +36,8 @@ Each of these cost time once. Browser facts were checked in December 2026 and ma
 
 **"Backing up…" could stay on screen for good.** Chrome's request for folder access may never be answered, and that wait had no limit (17 Dec 2026). *So:* put a limit on every storage and permission call, then show the **Allow** banner.
 
+**A blank app that said no folder was chosen.** It read the remembered folder before its own data, and Android stalled on the folder, so nothing loaded and no message showed (17 Dec 2026). The data was fine. *So:* load the app's data first, treat the folder as something that may never answer, and don't say "none chosen" until that's known. Keep anything that changes often out of the record holding the folder.
+
 ## Updates
 
 **A pushed change didn't appear.** The first version showed the cached copy and updated behind it, so changes took two openings and sometimes looked missing. *So:* try the network first, with a short limit. Still allow a few minutes for GitHub Pages.

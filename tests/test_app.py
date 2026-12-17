@@ -137,6 +137,16 @@ with sync_playwright() as p:
     g.click('#aMerge'); until(g, f'Data.count === {total}'); check('and restores it', True)
     g.wait_for_timeout(700); g.click('#aOff'); g.wait_for_timeout(200); check('it can be turned off', g.evaluate('Backup.auto === null')); c.close()
 
+    print('Android stalling on the backup folder')
+    c = context(); g = visit(c); g.evaluate('j => Data.merge(JSON.parse(j))', backup); g.evaluate('Backup.pick()'); until(g, "Backup.auto?.at > 0 && !Backup.waiting && !Backup.busy")
+    c.add_init_script("""const open = IDBFactory.prototype.open; IDBFactory.prototype.open = function (n) {
+      if (!n.endsWith('-backup-folder')) return open.call(this, n);
+      const r = {}; window.answer = () => { const q = open.call(this, n); q.onsuccess = () => { r.result = q.result; r.onsuccess(); }; }; return r; };""")
+    g.reload(); until(g, 'Data.live'); g.evaluate('() => { Backup.silent = true; Backup.draw(); }')
+    check('the app still opens with its data', g.evaluate('Data.count') == total)
+    check('and says the folder is not responding', 'not responding' in g.inner_text('#auto') and 'No folder' not in g.evaluate("document.getElementById('aMsg').textContent"))
+    g.evaluate(touch, kind); g.evaluate('answer()'); until(g, "Backup.auto && !Backup.waiting && !Backup.busy"); check('backup catches up once it answers', g.inner_text('#auto').startswith('Backed up')); c.close()
+
     print('Manual backup')
     c = context(picker=False); g = visit(c); g.evaluate('j => Data.merge(JSON.parse(j))', backup); g.click('#openBackup')
     check("browsers that can't write to folders are told", "can't write to a folder" in g.inner_text('#aMsg') and g.is_hidden('#aPick'))
