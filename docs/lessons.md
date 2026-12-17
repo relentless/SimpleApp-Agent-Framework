@@ -34,6 +34,8 @@ Each of these cost time once. Browser facts were checked in December 2026 and ma
 
 **Google Drive's Android app doesn't sync folders.** *So:* use a sync app on the backup folder, set to upload only.
 
+**"Backing up…" could stay on screen for good.** Chrome's request for folder access may never be answered, and that wait had no limit (17 Dec 2026). *So:* put a limit on every storage and permission call, then show the **Allow** banner.
+
 ## Updates
 
 **A pushed change didn't appear.** The first version showed the cached copy and updated behind it, so changes took two openings and sometimes looked missing. *So:* try the network first, with a short limit. Still allow a few minutes for GitHub Pages.
@@ -43,6 +45,8 @@ Each of these cost time once. Browser facts were checked in December 2026 and ma
 **"Close the app fully" wasn't clear.** The owner hadn't met swiping an app away from recent apps. *So:* give the gestures, and the version number to look for afterwards.
 
 ## Building
+
+**Slow on the phone, quick on the desktop.** A desktop test can't show how a phone's graphics chip or storage behaves. *So:* tapping the version number shows how long the last save, redraw and backup took. Ask for that first. Draw with plain shapes: a dotted line made of zero-length dashes was the suspect in one slowdown, not proven, and was swapped for circles.
 
 **Quick taps can go missing if a tap redraws its own button.** The button is replaced while the next tap is halfway through. *So:* where things are logged by tapping repeatedly, update the buttons in place and queue the saves. `app.js` in Habitual does this.
 
