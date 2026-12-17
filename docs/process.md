@@ -45,6 +45,8 @@ Several apps can share one synced folder, as each file is named after its app.
 
 If an update seems stuck, close every copy, including Chrome tabs, and reopen. Restarting the phone does the same.
 
+If a default changes after records were made with the old one, don't change them silently. Offer once, on the first screen, to update them all, with Undo.
+
 ### Version numbers (agreed)
 
 Each app has its own [Semver](https://semver.org) number, `major.minor.patch`, in `config.js`. It shows in small text under the app's name. Raise it once per push, and start the commit message with it, such as "1.4.0: Show one habit at a time".

@@ -83,7 +83,8 @@ $('logF').onsubmit = e => { e.preventDefault(); act($('logGo'), $('logErr'), asy
   if (v === '') return 'Enter a number.';
   if (!isDate(d) || d > today()) return 'Enter a date that isn\'t in the future.';
   await Data.update('items', current, { entries: [...Data.find('items', current).entries, { id: uid(), d, t: Date.now(), value: +v }] });
-  resetLog(); toast('Saved');
+  const { name } = Data.find('items', current);
+  resetLog(); $('itemDlg').close(); toast(name + ' saved'); // logging is usually the whole visit, so go back to the first screen
 }); };
 $('history').onclick = e => {
   if (!e.target.closest('button')) return;
