@@ -48,7 +48,7 @@ Each of these cost time once. Browser facts were checked in December 2026 and ma
 
 ## Building
 
-**Slow on the phone, quick on the desktop.** A desktop test can't show how a phone's graphics chip or storage behaves. *So:* tapping the version number shows how long the last save, redraw and backup took. Ask for that first. Draw with plain shapes: a dotted line made of zero-length dashes was the suspect in one slowdown, not proven, and was swapped for circles.
+**Slow on the phone, quick on the desktop.** A desktop test can't show how a phone's graphics chip or storage behaves. *So:* tapping the version number shows how long the last save, redraw and backup took. Ask for that first. In the first case a new piece of drawing was blamed, but the backup folder stalling was the likelier cause.
 
 **Quick taps can go missing if a tap redraws its own button.** The button is replaced while the next tap is halfway through. *So:* where things are logged by tapping repeatedly, update the buttons in place and queue the saves. `app.js` in Habitual does this.
 
