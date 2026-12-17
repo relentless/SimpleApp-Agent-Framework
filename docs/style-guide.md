@@ -13,6 +13,7 @@ Items marked **(agreed)** came from the owner's own requests. The rest are defau
 - **Log several at once** when the real task does several at once.
 - **Start every list with an empty state** that says what to do first.
 - **Show the version** in small text under the app's name on the first screen, with the last backup beside it on the same line. **(agreed)**
+- **If a button has two parts that do different things, make them look like two buttons**, with the one that changes data in a colour of its own. **(agreed)**
 - **Spend little height above the main picture.** If a figure can be drawn on the chart, don't also give it a headline. **(agreed)**
 - **Remember** the last view, sort order and repeated inputs.
 - Leave out search, filters and compact layouts until there's enough data to need them. **(agreed)**
