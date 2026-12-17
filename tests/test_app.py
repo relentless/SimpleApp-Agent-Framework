@@ -6,7 +6,7 @@
 It works on any app built this way, because it drives the shared code directly and reads made-up records from the
 app's tests/sample.json. Keep that file in step with the app's data. It does not test the app's own screens.
 """
-import functools, http.server, json, pathlib, re, shutil, sys, tempfile, threading, time
+import functools, http.server, json, pathlib, re, shutil, subprocess, sys, tempfile, threading, time
 from playwright.sync_api import sync_playwright
 
 APP = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else 'template').resolve()
@@ -70,8 +70,19 @@ with sync_playwright() as p:
     check('every file the page uses is kept offline', not [u for u in used if u not in cfg['files']], [u for u in used if u not in cfg['files']])
     check('the sample covers every collection', sorted(cfg['collections']) == sorted(SAMPLE), list(SAMPLE))
 
+    print('Version')
+    parts = lambda v: tuple(map(int, v.split('.'))) if re.fullmatch(r'(0|[1-9]\d*)(\.(0|[1-9]\d*)){2}', v or '') else None
+    check('it is major.minor.patch', parts(cfg.get('version')), cfg.get('version'))
+    git = lambda *a: subprocess.run(['git', '-C', str(APP), *a], capture_output=True, text=True, encoding='utf-8')
+    live = git('show', 'origin/main:config.js') if (APP / '.git').exists() else None  # only for an app in its own repo
+    if live and live.returncode == 0:
+        was = re.search(r"version: '([^']+)'", live.stdout); files = [f for f in cfg['files'] if f != './'] + ['index.html', 'sw.js']
+        changed = git('diff', '--name-only', 'origin/main', '--', *files).stdout.split()
+        check('it has gone up since the last push', not changed or not was or (parts(cfg.get('version')) or ()) > parts(was[1]), f"still {cfg.get('version')}, with changes to {', '.join(changed)}")
+
     print('Storage and restore')
     c = context(); g = visit(c); check('a new app is empty', g.evaluate('Data.empty'))
+    check('the version is on the first screen', g.is_visible('#version') and g.inner_text('#version') == 'v' + cfg.get('version', ''))
     g.click('#openBackup'); g.set_input_files('#bFile', as_file(backup)); until(g, f'Data.count === {total}')
     g.wait_for_timeout(200); first = g.evaluate('Data.dump()')
     check('restore reports what it did', g.inner_text('#bMsg').startswith('Restored'), g.inner_text('#bMsg'))

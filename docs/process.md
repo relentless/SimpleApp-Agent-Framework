@@ -37,11 +37,27 @@ Several apps can share one synced folder, as each file is named after its app.
 
 ## 5. Change it
 
-1. Run the tests, and load a backup from the version in use if storage changed.
-2. Push to `main`. GitHub takes a minute or two, sometimes up to ten.
-3. The owner closes the app fully and opens it again with a connection.
+1. Raise the version (below).
+2. Run the tests, and load a backup from the version in use if storage changed.
+3. Push to `main`. GitHub takes a minute or two, sometimes up to ten.
+4. The owner closes the app fully and opens it again with a connection. Spell this out the first time: swipe up from the bottom of the screen and hold (or tap the square or three-lines button), swipe the app's card up and off the screen, then open it from its icon.
+5. The number under the app's name shows whether the update has arrived.
 
 If an update seems stuck, close every copy, including Chrome tabs, and reopen. Restarting the phone does the same.
+
+### Version numbers (agreed)
+
+Each app has its own [Semver](https://semver.org) number, `major.minor.patch`, in `config.js`. It shows in small text under the app's name. Raise it once per push, and start the commit message with it, such as "1.4.0: Show one habit at a time".
+
+| Part | Raise it when | Example |
+|---|---|---|
+| Major | An older version couldn't read the new data or backups, or the app works in a different way | 1.4.2 to 2.0.0 |
+| Minor | Something is added, or looks or works differently | 1.4.2 to 1.5.0 |
+| Patch | Something is fixed, with nothing new | 1.4.2 to 1.4.3 |
+
+A new app starts at 1.0.0. The tests fail if an app's files differ from what's on GitHub and its version hasn't gone up.
+
+This is separate from `version: 1` inside a backup file, which is the backup format and only changes if that does.
 
 ## Trying an idea before there's a repo
 

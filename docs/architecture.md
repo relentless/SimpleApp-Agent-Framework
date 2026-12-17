@@ -15,7 +15,7 @@ GitHub Pages ──files──▶ service worker (sw.js) ──▶ cached files,
 
 | File | Role | Edit per app? |
 |---|---|---|
-| `config.js` | Name, `slug`, `collections`, files to keep offline | Yes, once |
+| `config.js` | Name, `version`, `slug`, `collections`, files to keep offline | Once, then `version` on every push |
 | `index.html`, `app.js`, end of `style.css` | Screens and behaviour | Yes |
 | `tests/sample.json` | Made-up records for the tests | Yes |
 | `shared/ui.js` | Escaping, dates, preferences, banner, toast with undo, `act()` for save buttons | No |
@@ -75,7 +75,7 @@ Put things logged over time inside their record, as a list of objects that each 
 
 ## Offline and updates
 
-The service worker tries the network first and falls back to its cached copy after 2.5 seconds or with no connection. A push therefore shows on the next open, with no version number to change. Any new file must be added to `files` in `config.js`, or it won't work offline. The tests check this.
+The service worker tries the network first and falls back to its cached copy after 2.5 seconds or with no connection. A push therefore shows on the next open. The version number is there for people to read, and caching doesn't depend on it. Any new file must be added to `files` in `config.js`, or it won't work offline. The tests check this.
 
 ## Security
 

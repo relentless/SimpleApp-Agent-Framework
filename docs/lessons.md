@@ -40,7 +40,11 @@ Each of these cost time once. Browser facts were checked in December 2026 and ma
 
 **"Pause app" on Android isn't "close".** It greys out the icon until midnight. *So:* say "swipe it away from your recent apps".
 
+**"Close the app fully" wasn't clear.** The owner hadn't met swiping an app away from recent apps. *So:* give the gestures, and the version number to look for afterwards.
+
 ## Building
+
+**Quick taps can go missing if a tap redraws its own button.** The button is replaced while the next tap is halfway through. *So:* where things are logged by tapping repeatedly, update the buttons in place and queue the saves. `app.js` in Habitual does this.
 
 **Dictated names can be wrong.** A product name that finds nothing may be a similar-sounding one. *So:* check the likely match, build with it, and say what you assumed.
 

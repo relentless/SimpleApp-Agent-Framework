@@ -23,6 +23,8 @@ Then, in the new app:
 
 Leave `shared/` and `sw.js` alone in the app. If they need fixing, fix them here first, run the tests on `template/`, then copy them across.
 
+**Every push to an app raises `version` in its `config.js`.** The owner reads it on the home screen to tell whether an update has arrived, so say the new number when you hand over. See "Version numbers" in `docs/process.md`.
+
 ## Rules that protect the owner's data
 
 1. **Never rename** the `slug`, a collection, or a stored field once the app has real data. Add, and give new fields a default in `clean`.
@@ -38,7 +40,7 @@ Leave `shared/` and `sw.js` alone in the app. If they need fixing, fix them here
 - Say exactly what was tested and what wasn't. A desktop browser can't prove how Android's folder picker, share menu or install prompt behaves, so ask for a screenshot when those go wrong.
 - Give phone steps as short numbered lists with the exact button names.
 - UK English, plain words, no jargon in the app or in messages about it. Technical depth is welcome when asked how something works.
-- After pushing, say what to do to see the change. Usually: close the app fully and open it again.
+- After pushing, say what to do to see the change, with the actual gestures (`docs/process.md`, step 5), and which version number to look for.
 
 ## Adding to this framework
 
