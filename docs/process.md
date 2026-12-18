@@ -61,6 +61,10 @@ A new app starts at 1.0.0. The tests fail if an app's files differ from what's o
 
 This is separate from `version: 1` inside a backup file, which is the backup format and only changes if that does.
 
+## Changing how a screen looks (agreed)
+
+When the owner asks for options, leave the app alone until one is picked. Put three or more on one page at real size, with realistic labels and made-up readings, seen together first and then each full screen with a way to move between them. Include the current design, how many items fit, and your pick.
+
 ## Trying an idea before there's a repo
 
 A hosted preview, such as a Claude artifact, is a quick way to settle the screens. Keep its backup format the same as `Data.dump()`, so real data entered there can be restored into the finished app. Once it moves, use only the new one: they don't sync.

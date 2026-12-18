@@ -5,8 +5,11 @@ Items marked **(agreed)** came from the owner's own requests. The rest are defau
 ## Screens
 
 - **The first screen shows the things themselves**, and an overview of all of them at once. Tapping one opens its full detail. **(agreed)**
+- **Keep each thing small and put the words in it.** A picture of the subject should carry its own label and main figure, so more fit on the first screen. Battery-Tracker uses a speedometer dial: label in the middle, latest reading in the gap, level round the edge. Show one figure, not the same thing as a number and a percentage. **(agreed)**
+- **Show real differences in the picture**, such as a black or white casing, and let the owner choose rather than guessing from other fields. **(agreed)**
+- **Ask only for what can be known.** If the equipment doesn't report something in a given mode, don't show a box for it. **(agreed)**
 - **Offer a plain list too**: one slim row each, sortable by the obvious columns, with a small search box. It's for finding one specific thing quickly. **(agreed)**
-- **Group to help a decision.** If things get used together or compared, lay them out that way with the actual difference shown, and order the groups by the main figure (highest first) so similar groups sit side by side. Keep it to one simple grouping, without bands such as "good" and "fair". **(agreed)**
+- **Group to help a decision.** If things get used together or compared, lay them out that way, and order the groups by the main figure (highest first) so similar groups sit side by side. Keep it to one simple grouping, without bands such as "good" and "fair". **(agreed)**
 - **Let things be named exactly as they're labelled in real life.** Take whole IDs one at a time. Numbered batches are an extra, not the default. **(agreed)**
 - **Adding keeps the sheet open** with settings kept, ready for the next one.
 - **Logging something against an item closes its sheet** and returns to the first screen, with a short confirmation. Correcting an old entry keeps it open. **(agreed)**
